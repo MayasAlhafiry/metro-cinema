@@ -28,8 +28,12 @@
   };
 
   // Pages restricted to a specific role
-  var protectedPages = {
+var protectedPages = {
+    "movies.html": "user",
+    "search.html": "user",
+    "movie-details.html": "user",
     "my-reviews.html": "user",
+
     "admin-dashboard.html": "admin",
     "manage-movies.html": "admin",
     "add-movie.html": "admin",
@@ -37,7 +41,7 @@
     "delete-movie.html": "admin",
     "review-requests.html": "admin",
     "reject-review.html": "admin"
-  };
+};
 
   function getSession() {
     try {
