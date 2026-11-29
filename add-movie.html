@@ -59,15 +59,14 @@
 
 <div class="form-row">
           <div class="form-group">
-            <label for="movie-id">Movie ID <span class="required-star">*</span></label>
+            <label for="movie-id">Movie ID (Auto-generated)</label>
             <input 
-              type="number" 
+              type="text" 
               id="movie-id" 
               name="movie_id" 
-              min="1" 
-              placeholder="e.g., 13" 
-              required>
-            <span class="form-hint">Unique numeric identifier</span>
+              placeholder="Auto-assigned by system" 
+              readonly>
+            <span class="form-hint">System-generated unique identifier</span>
           </div>
 
           <div class="form-group">
@@ -76,7 +75,8 @@
               type="text" 
               id="movie-title" 
               name="title" 
-              maxlength="120" 
+              minlength="1"
+              maxlength="100" 
               placeholder="e.g., Captain America: Civil War" 
               required>
           </div>
@@ -107,10 +107,10 @@
               id="release-year" 
               name="release_year" 
               min="1888" 
-              max="2099" 
+              step="1" 
               placeholder="e.g., 2024" 
               required>
-            <span class="form-hint">Between 1888 and 2099</span>
+            <span class="form-hint">Between 1888 and next year</span>
           </div>
         </div>
 
@@ -121,6 +121,8 @@
             id="director" 
             name="director" 
             maxlength="100" 
+            pattern="^[A-Za-z\s.\-]+$" 
+            title="Letters, spaces, dots and hyphens only" 
             placeholder="e.g., Christopher Nolan" 
             required>
         </div>
@@ -131,8 +133,9 @@
             id="description" 
             name="description" 
             rows="5" 
+            minlength="20"
             maxlength="1000" 
-            placeholder="Write a clear and engaging synopsis of the movie..." 
+            placeholder="Write a clear and engaging synopsis of the movie (at least 20 characters)..." 
             required></textarea>
           <span class="form-hint">Brief plot summary for users and reviewers</span>
         </div>
@@ -201,6 +204,7 @@
 
 <script src="js/storage.js"></script>
 <script src="js/app.js"></script>
+<script src="js/movies/add-movie.js"></script>
 </body>
 </html>
 

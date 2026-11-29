@@ -7,6 +7,17 @@
     return;
   }
 
+  // Toggle password visibility for password & confirm-password
+  document.querySelectorAll(".password-wrap .eye").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var wrap = btn.closest(".password-wrap");
+      var input = wrap ? wrap.querySelector("input") : null;
+      if (input) {
+        input.type = input.type === "password" ? "text" : "password";
+      }
+    });
+  });
+
   document.querySelectorAll('form[data-auth="signup"]').forEach(function (form) {
     // validate password
     var passwordInput = form.querySelector("#password");

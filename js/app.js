@@ -28,10 +28,10 @@
   };
 
   // Pages restricted to a specific role
-var protectedPages = {
-    "movies.html": "user",
-    "search.html": "user",
-    "movie-details.html": "user",
+  var protectedPages = {
+    "movies.html": ["user", "admin"],
+    "search.html": ["user", "admin"],
+    "movie-details.html": ["user", "admin"],
     "my-reviews.html": "user",
 
     "admin-dashboard.html": "admin",
@@ -41,7 +41,7 @@ var protectedPages = {
     "delete-movie.html": "admin",
     "review-requests.html": "admin",
     "reject-review.html": "admin"
-};
+  };
 
   function getSession() {
     try {
@@ -81,13 +81,19 @@ var protectedPages = {
 
   var requiredRole = protectedPages[currentPage];
 
-  if (requiredRole && role !== requiredRole) {
-    if (role === "guest") {
-      window.location.replace("login.html");
-    } else {
-      window.location.replace("index.html?access=denied");
+  if (requiredRole) {
+    var isAllowed = Array.isArray(requiredRole)
+      ? requiredRole.includes(role)
+      : role === requiredRole;
+
+    if (!isAllowed) {
+      if (role === "guest") {
+        window.location.replace("login.html");
+      } else {
+        window.location.replace("index.html?access=denied");
+      }
+      return;
     }
-    return;
   }
 
   // 2. Render dynamic navbar

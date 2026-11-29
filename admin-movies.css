@@ -386,3 +386,160 @@
     }
 }
 
+/* Dynamic Alert Banners */
+.admin-alert {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: "Cairo", sans-serif;
+    font-weight: 600;
+    animation: adminAlertFadeIn 0.3s ease-in-out;
+}
+
+.admin-alert-success {
+    background: rgba(46, 125, 50, 0.2);
+    border: 1px solid #4caf50;
+    color: #81c784;
+}
+
+.admin-alert-danger {
+    background: rgba(181, 53, 73, 0.2);
+    border: 1px solid #e57373;
+    color: #ff8a80;
+}
+
+.admin-alert-close {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 1.3rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 4px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.admin-alert-close:hover {
+    opacity: 1;
+}
+
+@keyframes adminAlertFadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Admin Movie Filter Bar */
+.admin-filter-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px 20px;
+    background: #221829;
+    border: 1px solid #d9b86c55;
+    border-radius: 10px;
+    padding: 14px 20px;
+    margin-bottom: 25px;
+}
+
+.admin-filter-bar .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-filter-bar label {
+    color: #d9b86c;
+    font-weight: 600;
+    font-size: 0.92rem;
+    white-space: nowrap;
+}
+
+.admin-filter-bar input[type="text"],
+.admin-filter-bar select {
+    padding: 8px 12px;
+    background-color: #150f1a;
+    border: 1px solid #d9b86c88;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    font-family: "Cairo", sans-serif;
+    color: #f3ead7;
+    min-width: 190px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.admin-filter-bar input[type="text"]:focus,
+.admin-filter-bar select:focus {
+    border-color: #d9b86c;
+    box-shadow: 0 0 8px rgba(217, 184, 108, 0.3);
+}
+
+.filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.filter-count {
+    color: #c9bea9;
+    font-size: 0.88rem;
+    white-space: nowrap;
+}
+
+/* Status Badges */
+.badge-status {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-status.badge-pending {
+    background: rgba(255, 179, 0, 0.15);
+    border: 1px solid #ffb300;
+    color: #ffd54f;
+}
+
+.badge-status.badge-approved {
+    background: rgba(76, 175, 80, 0.15);
+    border: 1px solid #4caf50;
+    color: #81c784;
+}
+
+.badge-status.badge-none {
+    background: rgba(168, 159, 145, 0.15);
+    border: 1px solid #a89f9188;
+    color: #b0a899;
+}
+
+@media (max-width: 768px) {
+    .admin-filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-filter-bar .filter-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-filter-bar input[type="text"],
+    .admin-filter-bar select {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .filter-actions {
+        margin-left: 0;
+        justify-content: space-between;
+    }
+}
+

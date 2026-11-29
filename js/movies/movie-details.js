@@ -66,4 +66,21 @@ if (movie) {
     }
 
     document.getElementById("review-form").dataset.movieId = movie.id;
+
+    // Adjust back-link for admin
+    let backLink = document.querySelector(".back-link");
+    if (backLink) {
+        try {
+            let session = JSON.parse(sessionStorage.getItem("metroCinema:session") || "null");
+            if (session && session.role === "admin") {
+                backLink.href = "manage-movies.html";
+                backLink.textContent = "Back to Manage Movies";
+                // Optionally hide the write review section for admin
+                let reviewSection = document.querySelector(".review-section");
+                if (reviewSection) {
+                    reviewSection.style.display = "none";
+                }
+            }
+        } catch (e) {}
+    }
 }

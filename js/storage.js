@@ -300,10 +300,36 @@
         saveList("movies", defaultMovies);
     }
     if (!localStorage.getItem(PREFIX + "reviews")) {
-        saveList("reviews", []);
+        saveList("reviews", [
+          {
+            id: 1,
+            userId: 2,
+            movieId: 1,
+            rating: 5,
+            comment: "A masterpiece that kicked off the cinematic universe!",
+            reviewDate: new Date().toISOString(),
+            status: "Approved",
+            rejectionMessage: ""
+          }
+        ]);
     }
     if (!localStorage.getItem(PREFIX + "users")) {
-        saveList("users", []);
+        saveList("users", [
+          {
+            id: 1,
+            username: "admin",
+            email: "admin@metrocinema.example",
+            password: "Password123",
+            role: "admin"
+          },
+          {
+            id: 2,
+            username: "user",
+            email: "user@metrocinema.example",
+            password: "Password123",
+            role: "user"
+          }
+        ]);
     }
 
     ["movies", "users", "reviews"].forEach(function (collection) {

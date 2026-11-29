@@ -3,6 +3,17 @@
 (function () {
   var SESSION_KEY = "metroCinema:session";
 
+  // Toggle password visibility
+  document.querySelectorAll(".password-wrap .eye").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var wrap = btn.closest(".password-wrap");
+      var input = wrap ? wrap.querySelector("input") : null;
+      if (input) {
+        input.type = input.type === "password" ? "text" : "password";
+      }
+    });
+  });
+
   var loginForm = document.querySelector('form[data-auth="login"]');
 
   if (!loginForm || !window.MetroStorage) {
