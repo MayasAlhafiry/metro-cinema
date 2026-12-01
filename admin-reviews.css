@@ -214,3 +214,18 @@ main .section-title { margin-top: 35px; margin-bottom: 20px; }
 
 .popup-box-danger { border-color: #b53549; box-shadow: 0 0 30px rgba(181, 53, 73, 0.35); }
 .popup-box-danger h3 { color: #ff8595; }
+
+/* Review Requests: card the dashboard linked to, and the inline reject box */
+.review-card.is-target { box-shadow: 0 0 25px #d9b86caa; }
+
+.reject-inline {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dashed #b5354966;
+}
+.reject-inline[hidden] { display: none; }
+.reject-inline textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+#master-section[hidden] { display: none; }
