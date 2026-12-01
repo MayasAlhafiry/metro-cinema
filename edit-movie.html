@@ -57,7 +57,7 @@
     <div class="admin-card">
 
 <div class="editing-banner">
-        <span>Currently editing: <strong>#1 · Iron Man</strong></span>
+        <span>Currently editing: <strong>Loading...</strong></span>
         <a href="manage-movies.html" class="btn btn-secondary btn-sm">Back to List</a>
       </div>
 
@@ -70,7 +70,6 @@
               type="number" 
               id="edit-id" 
               name="movie_id" 
-              value="1" 
               readonly>
             <span class="form-hint">Movie ID cannot be changed once created</span>
           </div>
@@ -81,8 +80,8 @@
               type="text" 
               id="edit-title" 
               name="title" 
-              value="Iron Man" 
-              maxlength="120" 
+              minlength="1"
+              maxlength="100" 
               required>
           </div>
         </div>
@@ -91,9 +90,10 @@
           <div class="form-group">
             <label for="edit-genre">Genre <span class="required-star">*</span></label>
             <select id="edit-genre" name="genre" required>
+              <option value="" disabled>-- Select a genre --</option>
               <option value="Action">Action</option>
               <option value="Action, Adventure">Action, Adventure</option>
-              <option value="Action, Sci-Fi" selected>Action, Sci-Fi</option>
+              <option value="Action, Sci-Fi">Action, Sci-Fi</option>
               <option value="Comedy">Comedy</option>
               <option value="Comedy, Drama">Comedy, Drama</option>
               <option value="Drama">Drama</option>
@@ -110,9 +110,8 @@
               type="number" 
               id="edit-year" 
               name="release_year" 
-              value="2008" 
               min="1888" 
-              max="2099" 
+              step="1" 
               required>
           </div>
         </div>
@@ -123,8 +122,9 @@
             type="text" 
             id="edit-director" 
             name="director" 
-            value="Jon Favreau" 
             maxlength="100" 
+            pattern="^[A-Za-z\s.\-]+$" 
+            title="Letters, spaces, dots and hyphens only" 
             required>
         </div>
 
@@ -134,8 +134,9 @@
             id="edit-description" 
             name="description" 
             rows="5" 
+            minlength="20"
             maxlength="1000" 
-            required>Tony Stark, a genius inventor, builds a powerful suit of armor and becomes the superhero Iron Man.</textarea>
+            required></textarea>
         </div>
 
 <div class="form-row">
@@ -145,7 +146,6 @@
               type="number" 
               id="edit-duration" 
               name="duration" 
-              value="126" 
               min="1" 
               max="600">
           </div>
@@ -155,8 +155,7 @@
             <input 
               type="text" 
               id="edit-poster" 
-              name="poster" 
-              value="images/iron-man.jpg">
+              name="poster">
           </div>
         </div>
 
@@ -197,6 +196,9 @@
     <p class="footer-bottom">© 2026 Metro Cinema · No spoilers were harmed in the making of this website. </p>
   </footer>
 
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+<script src="js/movies/edit-movie.js"></script>
 </body>
 </html>
 

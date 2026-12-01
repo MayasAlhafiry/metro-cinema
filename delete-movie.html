@@ -62,22 +62,22 @@
       </div>
 
 <div class="movie-summary-box">
-        <h4>Iron Man</h4>
+        <h4>Loading movie details...</h4>
 
         <div class="movie-summary-details">
-          <p><strong>Movie ID:</strong> #1</p>
-          <p><strong>Release Year:</strong> 2008</p>
-          <p><strong>Genre:</strong> Action, Sci-Fi</p>
-          <p><strong>Director:</strong> Jon Favreau</p>
+          <p><strong>Movie ID:</strong> --</p>
+          <p><strong>Release Year:</strong> --</p>
+          <p><strong>Genre:</strong> --</p>
+          <p><strong>Director:</strong> --</p>
         </div>
 
         <p class="movie-summary-desc">
-          <strong>Description:</strong> Tony Stark, a genius inventor, builds a powerful suit of armor and becomes the superhero Iron Man.
+          <strong>Description:</strong> Loading...
         </p>
       </div>
 
 <form action="manage-movies.html" method="POST">
-        <input type="hidden" name="movie_id" value="1">
+        <input type="hidden" name="movie_id" value="">
         <input type="hidden" name="action" value="delete">
 
         <div class="form-actions" style="margin-top: 10px; border-top: none; padding-top: 0;">
@@ -117,6 +117,9 @@
     <p class="footer-bottom">© 2026 Metro Cinema · No spoilers were harmed in the making of this website. </p>
   </footer>
 
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+<script src="js/movies/delete-movie.js"></script>
 </body>
 </html>
 
